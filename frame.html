@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="rampart-server" content="">
+<meta name="theme-color" content="#10251f">
+<title>Rampart Run · Tower Defense</title>
+<style>
+/* Embedded font licenses
+@@FONT_LICENSES@@
+*/
+@font-face{font-family:Barlow;src:url(data:font/woff;base64,@@DISPLAY@@) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(data:font/woff;base64,@@BODY@@) format('woff');font-display:swap}
+:root{color-scheme:dark;--ink:#f5eddc;--dim:#bdc9be;--gold:#f1ca73;--edge:#ffffff26;--panel:#122922;--display:Barlow,'Arial Narrow',Impact,sans-serif;--body:DM,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#162b25;font-family:var(--body);min-height:100vh}button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffe39a;outline-offset:3px}button:not(:disabled):hover{filter:brightness(1.13)}[hidden]{display:none!important}
+#scenery,.veil{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}.veil{z-index:-1;background:linear-gradient(90deg,#0a201de8 0%,#102923d9 28%,#1329237e 54%,#172a2633 77%,#101f2420 100%),linear-gradient(0deg,#10211bd2,transparent 53%)}body.in-game .veil{background:#0b1e1cce}.icon{font-variant-emoji:text}
+header{height:68px;background:#112722b0;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:12px}
+.brand{background:none;border:0;display:flex;align-items:center;gap:10px;padding:4px 0;font:700 25px/1 var(--display);letter-spacing:.075em;white-space:nowrap}.brand span{color:var(--gold)}.head-tools{display:flex;gap:8px}.quiet{background:#162c25ce;border:1px solid var(--edge);border-radius:9px;padding:9px 12px;font-size:13px;white-space:nowrap}
+#home{max-width:1536px;margin:0 auto;padding:clamp(38px,6.2vh,70px) 5vw 45px}
+.hero-block{width:min(100%,675px)}.eyebrow{color:var(--gold);letter-spacing:.17em;font-weight:bold;font-size:12px;text-transform:uppercase;margin:0 0 9px}
+h1,h2,h3,p{margin:0}h1{font:700 clamp(64px,8.2vw,128px)/.88 var(--display);letter-spacing:-.024em;text-transform:uppercase;text-shadow:0 6px 29px #071b204a;white-space:nowrap;margin-left:-4px}
+h1 span{color:var(--gold);margin-left:.065em}.intro{color:#e4e6dc;font-size:16px;line-height:1.55;max-width:440px;margin-top:18px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:30px 0 10px}
+.card{position:relative;isolation:isolate;overflow:hidden;text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:77px;padding:12px 17px;border:1px solid #fff3;border-radius:12px;box-shadow:inset 0 1px #fff1,0 3px 10px #04201628;background:linear-gradient(117deg,var(--a),var(--b))}
+.card::after{content:'';position:absolute;z-index:-1;right:-22px;top:-52px;width:128px;height:150px;border-radius:50%;background:#ffffff0d;transform:rotate(-22deg)}
+.card b,.daily b{font:700 clamp(20px,2.4vw,29px)/1 var(--display);text-transform:uppercase;letter-spacing:.025em;display:block}.card small,.daily small{display:block;line-height:1.3;margin-top:4px;font-size:12px}.card .icon{font-size:25px;line-height:1;text-align:center}.card .arr{opacity:.6;font-size:22px}.green{--a:#26754b;--b:#21513f}.ochre{--a:#9b701e;--b:#705327}.teal{--a:#19798a;--b:#245570}.blue{--a:#2d62a0;--b:#343e72}.violet{--a:#745094;--b:#47395f}.rust{--a:#a35231;--b:#723d32}
+.daily{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid #fff6a9;border-radius:11px;padding:10px 16px;min-height:65px;background:linear-gradient(110deg,#e9b64d,#f5d77d);color:#291f16}.daily .icon{font-size:24px}.daily b{font-size:24px}.daily-date{font-size:11px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+.download{width:100%;min-height:57px;display:flex;align-items:center;gap:13px;text-align:left;padding:9px 14px;margin-top:10px;background:#172e27dc;border:1px solid #d3e8d43b;border-radius:10px}.download .icon{font-size:24px;color:var(--gold)}.download b,.download small{display:block}.download small{color:var(--dim);font-size:12px;margin-top:2px}.resume{margin-top:10px;width:100%;text-align:left}
+dialog{color:var(--ink);background:linear-gradient(145deg,#203b31,#122722);border:1px solid #e4e9d23b;border-radius:16px;width:min(92vw,520px);max-height:calc(100dvh - 32px);padding:24px;box-shadow:0 20px 80px #071510b0;overflow:auto}
+dialog::backdrop{background:#071813bf;backdrop-filter:blur(5px)}.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}.modal-head h2,#game h2{font:700 39px/.95 var(--display);text-transform:uppercase;letter-spacing:.02em}.modal-body{display:grid;gap:13px;line-height:1.45;color:#e2e8de;font-size:14px}.modal-body form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:grid;gap:5px;color:#dbe3d8;font-size:13px}input,select{width:100%;min-height:42px;background:#10271f;border:1px solid #ffffff34;border-radius:8px;padding:8px 9px}.primary{color:#262015;background:linear-gradient(110deg,#edbc55,#f3d58c);border:1px solid #ffe6a1;border-radius:9px;min-height:43px;padding:8px 15px;font-weight:bold}.secondary{background:#234238;border:1px solid var(--edge);border-radius:9px;min-height:42px;padding:8px 13px;font-weight:bold}.muted{color:var(--dim)}.error{color:#ffba9f;min-height:1em}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.code{font:700 37px/1 var(--display);letter-spacing:.1em;color:var(--gold);margin:5px 0}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 4px;border-bottom:1px solid var(--edge)}th{font-size:11px;text-transform:uppercase;color:var(--gold)}td{overflow-wrap:anywhere}
+#game{max-width:1100px;margin:0 auto;padding:23px 24px 46px}.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.game-head .eyebrow{margin-bottom:5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,340px);gap:18px;align-items:start}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.stat{padding:7px 10px;border:1px solid var(--edge);border-radius:8px;background:#172f27;text-align:center}.stat span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:block}.stat strong{font:700 clamp(20px,3.2vw,28px)/1.1 var(--display);color:var(--gold);white-space:nowrap}
+.board{position:relative;aspect-ratio:1;width:100%;background:#203b2d;border-radius:12px;overflow:hidden;border:2px solid #89997865;box-shadow:0 12px 44px #0617127d}.board canvas,.tiles{position:absolute;inset:0;width:100%;height:100%}.tiles{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}.tile{width:100%;height:100%;background:transparent;border:0;padding:0;display:block;color:transparent}.tile:focus-visible{outline-offset:-3px}.tile:hover{background:#f4dda415}
+.board-note{font-size:12px;color:var(--dim);margin-top:9px;min-height:32px}.side{display:grid;gap:10px}.panel{background:#142c25ed;border:1px solid var(--edge);border-radius:11px;padding:12px;min-width:0}.panel h3{font:700 23px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin-bottom:7px}.panel p{font-size:13px;line-height:1.4;color:var(--dim)}#ready{width:100%;margin:9px 0 0}.shop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.shop button{border:1px solid var(--edge);border-radius:8px;background:#233e34;padding:7px;text-align:left;min-height:48px;line-height:1.18}.shop button[aria-pressed=true]{background:#49503a;border-color:var(--gold)}.shop b,.shop small{display:block}.shop small{font-size:11px;color:var(--dim);margin-top:4px}kbd{color:#d5dbd2;font-size:10px}#shop-desc{margin-top:8px}.manage{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.manage button{flex:1;font-size:12px}.rival + .rival{margin-top:6px}.rival button{width:100%;text-align:left;white-space:normal}.status-line{overflow-wrap:anywhere}
+@media(min-width:781px){#game{max-width:max(740px,min(1100px,calc(100svh + 154px)))}}
+@media(max-width:780px){#home{padding-left:5vw;padding-right:5vw}.veil{background:linear-gradient(90deg,#0a201ddf,#152b24a3 66%,#18292473),linear-gradient(0deg,#10211be0,transparent 55%)}.layout{grid-template-columns:minmax(0,1fr);gap:8px}.board-section{max-width:630px;width:100%;margin:auto}.side{max-width:630px;width:100%;margin:auto}#game{padding:15px 12px 35px}}
+@media(max-width:490px){header{height:57px;padding:0 4vw}.brand{font-size:21px}.quiet{padding:7px 8px;font-size:12px}#home{padding-top:38px}.menu{margin-top:22px;gap:7px}.card{grid-template-columns:18px minmax(0,1fr);gap:7px;padding:8px;min-height:70px}.card .icon{font-size:17px}.card .arr{display:none}.card b{font-size:19px}.card small{font-size:11px}h1{font-size:clamp(49px,13.5vw,66px);margin-left:-1px}.intro{font-size:14px;margin-top:12px}.daily{padding:8px;gap:7px}.daily-date{font-size:9px}.daily b{font-size:21px}.daily small{font-size:11px}.modal-head h2,#game h2{font-size:30px}.stat{padding:5px 2px}.stat span{font-size:9px}}
+</style>
+</head>
+<body>
+<canvas id="scenery" aria-hidden="true"></canvas><div class="veil"></div>
+<header><button class="brand" type="button" data-open="home" aria-label="Rampart Run home"><span aria-hidden="true">♜</span> RAMPART RUN</button><div class="head-tools"><button class="quiet" type="button" data-open="rules">How to play</button><button class="quiet" type="button" id="mute" aria-pressed="false">Sound on</button></div></header>
+<main id="home">
+  <section class="hero-block" aria-labelledby="title">
+    <p class="eyebrow">Tower defense · The frontier keep</p>
+    <h1 id="title">Rampart<span>Run</span></h1>
+    <p class="intro">Build towers along the mountain pass, upgrade your defenses, and keep the gate standing through 15 waves.</p>
+    <div class="menu">
+      <button class="card green" data-open="solo"><span class="icon" aria-hidden="true">♜</span><span><b>Solo Defense</b><small>Four difficulties · 15 waves</small></span><span class="arr" aria-hidden="true">›</span></button>
+      <button class="card ochre" data-open="hard"><span class="icon" aria-hidden="true">✹</span><span><b>Iron Siege</b><small>Stronger raiders, fewer coins</small></span><span class="arr" aria-hidden="true">›</span></button>
+      <button class="card teal" data-open="online"><span class="icon" aria-hidden="true">◎</span><span><b>Play With Friends</b><small>Host, join, or spectate</small></span><span class="arr" aria-hidden="true">›</span></button>
+      <button class="card blue" data-open="standings"><span class="icon" aria-hidden="true">⚑</span><span><b>Friend Standings</b><small>Wins and best waves by room</small></span><span class="arr" aria-hidden="true">›</span></button>
+      <button class="card violet" data-open="settings"><span class="icon" aria-hidden="true">⚙︎</span><span><b>Customize</b><small>Board colors, motion, and name</small></span><span class="arr" aria-hidden="true">›</span></button>
+      <button class="card rust" data-open="pass"><span class="icon" aria-hidden="true">♟︎</span><span><b>Pass &amp; Play</b><small>Same raid, one device</small></span><span class="arr" aria-hidden="true">›</span></button>
+    </div>
+    <button class="daily" data-open="daily"><span class="icon" aria-hidden="true">☼</span><span><b>Daily Challenge</b><small id="daily-score">The same raid for everyone today</small></span><span id="daily-date" class="daily-date"></span></button>
+    <button class="download" id="download"><span class="icon" aria-hidden="true">↓</span><span><b>Download offline game</b><small>Open the downloaded index.html in your browser.</small></span></button>
+    <button class="quiet resume" id="resume" data-open="resume" hidden>Resume defense ›</button>
+  </section>
+</main>
+<main id="game" hidden>
+  <div class="game-head"><div><p class="eyebrow" id="game-mode"></p><h2 id="game-title">Pine Pass</h2></div><div class="head-tools"><button class="quiet" id="match-share" data-open="share" hidden>Invite</button><button class="quiet" id="pause" hidden>Pause</button></div></div>
+  <div class="layout">
+    <section class="board-section" aria-label="Defense board">
+      <div class="hud"><div class="stat"><span>Wave</span><strong id="wave"></strong></div><div class="stat"><span>Coins</span><strong id="coins"></strong></div><div class="stat"><span>Gate</span><strong id="gate"></strong></div><div class="stat"><span>Defeated</span><strong id="kills"></strong></div></div>
+      <div class="board"><canvas id="field" aria-hidden="true"></canvas><div class="tiles" id="tiles" aria-label="8 by 8 tiles"></div></div>
+      <p class="board-note" id="board-note" aria-live="polite"></p>
+    </section>
+    <aside class="side">
+      <section class="panel"><h3 id="phase">Prepare</h3><p id="status" class="status-line" aria-live="polite"></p><button class="primary" id="ready">Start wave</button></section>
+      <section class="panel" id="workbench"><h3>Build defenses</h3><div class="shop" id="shop"></div><p id="shop-desc"></p></section>
+      <section class="panel" id="inspect" hidden><h3 id="inspect-title"></h3><p id="inspect-detail"></p><div class="manage"><button class="secondary" id="upgrade">Upgrade</button><button class="secondary" id="sell">Sell</button></div></section>
+      <section class="panel" id="opponents" hidden><h3>Room defenses</h3><div id="rivals"></div></section>
+    </aside>
+  </div>
+</main>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialog-title"></h2><button class="quiet" type="button" id="close" aria-label="Close dialog">✕</button></div><div class="modal-body" id="modal-body"></div></dialog>
+<script id="rules-engine">
+@@ENGINE@@
+</script>
+<script>
+@@SCENE@@
+@@BOARD@@
+@@CLIENT@@
+</script>
+</body></html>
